@@ -52,6 +52,7 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
           }}
           className='coverdiv lg:opacity-50 lg:translate-x-96 lg:rotate-12'>
           <LazyImage
+            priority={true}
             id='post-cover'
             className='w-full h-full object-cover max-h-[50rem] min-w-[50vw] min-h-[20rem]'
             src={headerImage}

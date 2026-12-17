@@ -20,11 +20,18 @@ import BLOG from '@/blog.config'
 import ExternalPlugins from '@/components/ExternalPlugins'
 import PWAInstaller from '@/components/PWAInstaller'
 import SEO from '@/components/SEO'
-import { zhCN } from '@clerk/localizations'
 import dynamic from 'next/dynamic'
-// import { ClerkProvider } from '@clerk/nextjs'
-const ClerkProvider = dynamic(() =>
-  import('@clerk/nextjs').then(m => m.ClerkProvider)
+const ClerkWrapper = dynamic(() =>
+  Promise.all([
+    import('@clerk/nextjs'),
+    import('@clerk/localizations')
+  ]).then(([clerk, localizations]) => {
+    const { ClerkProvider } = clerk
+    const { zhCN } = localizations
+    return function ClerkLocalizedProvider({ children }) {
+      return <ClerkProvider localization={zhCN}>{children}</ClerkProvider>
+    }
+  })
 )
 const AppErrorBoundary = ErrorHandler.createErrorBoundary(
   <div style={{ padding: '2rem', textAlign: 'center', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
@@ -125,7 +132,7 @@ const MyApp = ({ Component, pageProps }) => {
     <>
       {showMatrixBar && !isCustomCommercialShell && <TanglyMatrixBar />}
       {shouldWrapClerk ? (
-        <ClerkProvider localization={zhCN}>{content}</ClerkProvider>
+        <ClerkWrapper>{content}</ClerkWrapper>
       ) : (
         content
       )}

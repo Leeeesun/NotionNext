@@ -3,10 +3,6 @@ import BLOG from '@/blog.config'
 import { resolvePwaThemeColors } from '@/lib/pwa'
 import Document, { Head, Html, Main, NextScript } from 'next/document'
 
-const isLocalFontAwesome = BLOG.FONT_AWESOME?.startsWith(
-  '/vendor/fontawesome/'
-)
-
 const initialChromeColors = resolvePwaThemeColors({
   themeId: BLOG.THEME,
   notionConfig: BLOG,
@@ -82,37 +78,14 @@ class MyDocument extends Document {
     return (
       <Html lang={BLOG.LANG}>
         <Head>
+          <link rel='preconnect' href='https://cdn.youranzi.de' crossOrigin='anonymous' />
+          <link rel='dns-prefetch' href='//cdn.youranzi.de' />
           <link rel='preconnect' href='https://images.unsplash.com' />
           <link rel='dns-prefetch' href='//images.unsplash.com' />
 
-          {/* 预加载字体 */}
+          {/* 异步加载图标字体样式（移除首屏重型 woff2 preload 以避免阻塞渲染 CSS） */}
           {BLOG.FONT_AWESOME && (
             <>
-              {isLocalFontAwesome && (
-                <>
-                  <link
-                    rel='preload'
-                    href='/vendor/fontawesome/webfonts/fa-solid-900.woff2'
-                    as='font'
-                    type='font/woff2'
-                    crossOrigin='anonymous'
-                  />
-                  <link
-                    rel='preload'
-                    href='/vendor/fontawesome/webfonts/fa-regular-400.woff2'
-                    as='font'
-                    type='font/woff2'
-                    crossOrigin='anonymous'
-                  />
-                  <link
-                    rel='preload'
-                    href='/vendor/fontawesome/webfonts/fa-brands-400.woff2'
-                    as='font'
-                    type='font/woff2'
-                    crossOrigin='anonymous'
-                  />
-                </>
-              )}
               <style
                 dangerouslySetInnerHTML={{
                   __html:

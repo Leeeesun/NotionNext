@@ -113,7 +113,7 @@ const SmartLink = ({ href, children, ...rest }) => {
       : mergePreservedQueryForObjectHref(href)
 
   return (
-    <Link href={mergedHref} {...filterLinkProps(rest)}>
+    <Link href={mergedHref} prefetch={false} {...filterLinkProps(rest)}>
       {children}
     </Link>
   )
